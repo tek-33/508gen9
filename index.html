@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Clue of 508</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Orbitron (display) + Rajdhani (body) + Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       CUSTOM CURSOR
+  ══════════════════════════════════════════════ -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ══════════════════════════════════════════════
+       BACKGROUND: Canvas Particles + Grid
+  ══════════════════════════════════════════════ -->
+  <canvas id="bgCanvas"></canvas>
+  <div class="grid-overlay"></div>
+
+  <!-- ══════════════════════════════════════════════
+       SCANLINE OVERLAY
+  ══════════════════════════════════════════════ -->
+  <div class="scanlines"></div>
+
+  <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">
+    <span id="soundIcon">SOUND OFF</span>
+  </button>
+
+  <div class="cinematic-loader" id="cinematicLoader" aria-live="polite">
+    <div class="loader-core">
+      <div class="loader-rings">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="loader-title">INITIALIZING CLUE SYSTEM</div>
+      <div class="loader-subtitle" id="loaderSubtitle">Booting secure channel...</div>
+      <div class="loader-bar"><span id="loaderBar"></span></div>
+    </div>
+  </div>
+
+  <div class="countdown-overlay" id="countdownOverlay" aria-live="assertive">
+    <div class="countdown-label">ACCESS GRANTED</div>
+    <div class="countdown-number" id="countdownNumber">3</div>
+    <div class="countdown-caption">Decrypting personal clue</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       PAGE 1 — WELCOME SCREEN
+  ══════════════════════════════════════════════ -->
+  <section id="page-welcome" class="page active">
+    <div class="welcome-inner">
+
+      <!-- Top accent line -->
+      <div class="accent-line top-line"></div>
+
+      <!-- Logo / Badge -->
+      <div class="badge fade-in-up delay-1">
+        <span class="badge-text">TECHNOLOGY CLASS</span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="main-title fade-in-up delay-2">
+        <span class="title-line-1">CLUE</span>
+        <span class="title-line-2">SYSTEM</span>
+        <span class="title-glow-bg">CLUE SYSTEM</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="subtitle fade-in-up delay-3">
+        Enter your student ID to receive your personal clue.
+      </p>
+
+      <!-- Decorative hex grid -->
+      <div class="hex-deco fade-in-up delay-3">
+        <div class="hex-row">
+          <div class="hex"></div>
+          <div class="hex lit"></div>
+          <div class="hex"></div>
+          <div class="hex lit"></div>
+          <div class="hex"></div>
+        </div>
+        <div class="hex-row offset">
+          <div class="hex lit"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex"></div>
+          <div class="hex lit"></div>
+        </div>
+      </div>
+
+      <!-- CTA Button -->
+      <button class="btn-enter fade-in-up delay-4" id="btnEnter" aria-label="Enter System">
+        <span class="btn-border-top"></span>
+        <span class="btn-border-right"></span>
+        <span class="btn-border-bottom"></span>
+        <span class="btn-border-left"></span>
+        <span class="btn-label">ENTER SYSTEM</span>
+        <span class="btn-icon">▶</span>
+      </button>
+
+      <!-- Bottom tagline -->
+      <p class="footer-tag fade-in-up delay-4">SECURE · PERSONAL · ENCRYPTED</p>
+
+      <!-- Bottom accent line -->
+      <div class="accent-line bottom-line"></div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       PAGE 2 — VERIFY / LOGIN
+  ══════════════════════════════════════════════ -->
+  <section id="page-verify" class="page">
+    <div class="verify-inner">
+
+      <!-- Back button -->
+      <button class="btn-back" id="btnBack" aria-label="Go back">
+        <span>←</span> BACK
+      </button>
+
+      <!-- Panel -->
+      <div class="glass-panel verify-panel fade-in-up">
+
+        <!-- Panel header -->
+        <div class="panel-header">
+          <div class="panel-dot red"></div>
+          <div class="panel-dot yellow"></div>
+          <div class="panel-dot green"></div>
+          <span class="panel-title">IDENTITY VERIFICATION</span>
+        </div>
+
+        <!-- Icon -->
+        <div class="lock-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="28" width="40" height="28" rx="4" stroke="currentColor" stroke-width="2.5" />
+            <path d="M20 28V20C20 13.373 25.373 8 32 8C38.627 8 44 13.373 44 20V28" stroke="currentColor"
+              stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="32" cy="42" r="4" fill="currentColor" />
+            <line x1="32" y1="46" x2="32" y2="52" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h2 class="verify-title">ยืนยันตัวตนเพื่อปลดล็อกคำใบ้</h2>
+        <p class="verify-subtitle">กรอกอีเมลเพื่อรับรหัสผ่านสุ่ม แล้วใช้คู่กับเลขประจำตัวนักเรียน</p>
+
+        <!-- Input group -->
+        <div class="input-group">
+          <div class="input-wrapper" id="emailWrapper">
+            <span class="input-icon">MAIL</span>
+            <input type="email" id="emailInput" class="id-input email-input" placeholder="your@email.com" maxlength="80"
+              autocomplete="email" spellcheck="false" aria-label="Email" />
+            <span class="input-scan"></span>
+          </div>
+          <div class="input-hint">รหัสผ่านจะสุ่มใหม่ทุกครั้งและไม่ใช้ซ้ำในเครื่องนี้</div>
+        </div>
+
+        <button class="btn-code" id="btnGenerateCode">
+          <span>GENERATE ACCESS CODE</span>
+        </button>
+
+        <div class="access-code-panel" id="accessCodePanel" aria-live="polite">
+          <div class="access-code-label">รหัสผ่านสำหรับอีเมลนี้</div>
+          <div class="access-code-value" id="accessCodeValue">-----</div>
+          <div class="access-code-note">ใช้รหัสนี้ก่อนค้นหาคำใบ้</div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-wrapper" id="passwordWrapper">
+            <span class="input-icon">KEY</span>
+            <input type="text" id="passwordInput" class="id-input" placeholder="CODE" maxlength="12"
+              autocomplete="one-time-code" spellcheck="false" aria-label="Access code" />
+            <span class="input-scan"></span>
+          </div>
+          <div class="input-hint">ใส่รหัสผ่านที่ระบบสร้างให้ล่าสุด</div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-wrapper" id="inputWrapper">
+            <span class="input-icon">ID</span>
+            <input type="text" id="studentIdInput" class="id-input" placeholder="XXXXX" maxlength="10"
+              autocomplete="off" spellcheck="false" inputmode="numeric" aria-label="Student ID" />
+            <span class="input-scan" id="inputScan"></span>
+          </div>
+          <div class="input-hint">เลขประจำตัวนักเรียน 5 หลัก</div>
+        </div>
+
+        <!-- Submit button -->
+        <button class="btn-search" id="btnSearch">
+          <span class="btn-search-text" id="btnSearchText">ค้นหาคำใบ้</span>
+          <span class="btn-search-loader" id="btnSearchLoader">
+            <span class="loader-dot"></span>
+            <span class="loader-dot"></span>
+            <span class="loader-dot"></span>
+          </span>
+        </button>
+
+        <!-- Status bar -->
+        <div class="status-bar">
+          <span class="status-dot pulse"></span>
+          <span class="status-text">SYSTEM ONLINE · AES-256 SECURED</span>
+        </div>
+
+      </div>
+
+      <!-- Error popup -->
+      <div class="error-popup" id="errorPopup" role="alert" aria-live="polite">
+        <div class="error-inner">
+          <span class="error-icon">⚠</span>
+          <div>
+            <div class="error-title">ACCESS DENIED</div>
+            <div class="error-msg">ไม่พบข้อมูลของคุณ<br /><small>กรุณาตรวจสอบเลขประจำตัวอีกครั้ง</small></div>
+          </div>
+          <button class="error-close" id="errorClose" aria-label="Close">✕</button>
+        </div>
+        <div class="error-progress"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       PAGE 3 — CLUE REVEAL
+  ══════════════════════════════════════════════ -->
+  <section id="page-clue" class="page">
+    <div class="clue-inner">
+
+      <!-- Back button -->
+      <button class="btn-back" id="btnBackClue" aria-label="Go back to home">
+        <span>⌂</span> HOME
+      </button>
+
+      <!-- Clue card -->
+      <div class="glass-panel clue-card" id="clueCard">
+
+        <!-- Tilt inner (for mouse tilt effect) -->
+        <div class="tilt-inner" id="tiltInner">
+
+          <!-- Panel header -->
+          <div class="panel-header">
+            <div class="panel-dot red"></div>
+            <div class="panel-dot yellow"></div>
+            <div class="panel-dot green"></div>
+            <span class="panel-title">PERSONAL CLUE UNLOCKED</span>
+          </div>
+
+          <!-- Glow ring -->
+          <div class="profile-ring">
+            <div class="ring-outer"></div>
+            <div class="ring-inner"></div>
+            <div class="profile-initial" id="profileInitial">?</div>
+          </div>
+
+          <!-- User info -->
+          <div class="user-info">
+            <div class="user-number">
+              <span class="label-text">เลขที่</span>
+              <span class="value-text" id="displayNumber">—</span>
+            </div>
+            <div class="user-name-display" id="displayName">—</div>
+          </div>
+
+          <!-- Divider -->
+          <div class="clue-divider">
+            <span class="divider-line"></span>
+            <span class="divider-text">YOUR CLUE</span>
+            <span class="divider-line"></span>
+          </div>
+
+          <!-- Clue text box -->
+          <div class="clue-box">
+            <div class="clue-text" id="clueText"></div>
+            <div class="clue-cursor" id="clueCursor">|</div>
+          </div>
+
+          <!-- Hint box (shown for cipher/special clues) -->
+          <div class="clue-hint-box is-hidden" id="clueHintBox">
+            <span class="clue-hint-icon">💡</span>
+            <span id="clueHintText"></span>
+          </div>
+
+          <div class="clue-actions" id="clueActions">
+            <button class="btn-clue-action" id="btnCopyClue" type="button">COPY TEXT</button>
+            <button class="btn-clue-action is-hidden" id="btnOpenLink" type="button">OPEN LINK</button>
+            <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+          </div>
+
+          <div class="guess-panel" id="guessPanel">
+            <div class="guess-header">
+              <span class="guess-kicker">GUESS MODE</span>
+              <span class="guess-title">ทายสายรหัส</span>
+            </div>
+            <p class="guess-instruction">
+              พิมพ์ชื่อของพี่ ๆ โดยขึ้นต้นด้วยคำว่า พี่ ตามด้วยชื่อในโน้ต เช่น พี่ซัน หากมีชื่อซ้ำ ให้เว้น 1 ครั้ง
+              แล้วใส่วงเล็บพร้อมเลขที่ของพี่คนที่ต้องการ เช่น พี่วิน (1)
+            </p>
+            <div class="guess-row">
+              <input class="guess-input" id="guessInput" type="text" autocomplete="off"
+                placeholder="พิมพ์ชื่อพี่ที่คิดว่าใช่" />
+              <button class="btn-guess" id="btnGuess" type="button">ทาย</button>
+            </div>
+            <div class="guess-response" id="guessResponse" aria-live="polite"></div>
+          </div>
+
+          <div class="quiz-unlock-panel is-hidden" id="quizUnlockPanel">
+            <span class="second-clue-kicker">BONUS ROUND</span>
+            <div class="quiz-unlock-text">อยากได้คำใบ้ที่สองต้องผ่านด่าน 7 จาก 10 ก่อนนะวัยรุ่น</div>
+            <button class="btn-quiz-start" id="btnStartQuiz" type="button">ไปหน้า Quiz</button>
+          </div>
+
+          <div class="second-clue-panel is-hidden" id="secondCluePanel">
+            <span class="second-clue-kicker">SECOND CLUE</span>
+            <div class="second-clue-text" id="secondClueText">คำใบ้ที่สองยังไม่ถูกเพิ่มในระบบ</div>
+          </div>
+
+
+          <div class="lucky-signal-card is-hidden" id="luckySignalCard" aria-live="polite">
+            <div class="lucky-signal-sheen"></div>
+            <div class="lucky-signal-grid"></div>
+            <div class="lucky-signal-header">
+              <span class="lucky-signal-lock" id="luckySignalLock">🔒</span>
+              <span id="luckySignalTitle">CLUE #3 LOCKED</span>
+            </div>
+            <p class="lucky-signal-message" id="luckySignalMessage">จำเป็นต้องตรวจจับสัญญาณก่อนปลดล็อกคำใบ้ที่ 3</p>
+            <div class="lucky-signal-meter" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="lucky-signal-display-wrap">
+              <div class="lucky-signal-display" id="luckySignalDisplay">00</div>
+              <div class="lucky-signal-caption" id="luckySignalCaption">SIGNAL STANDBY</div>
+            </div>
+            <button class="btn-clue-action lucky-signal-button" id="btnGenerateSignal" type="button">
+              <span id="luckySignalButtonText">GENERATE SIGNAL</span>
+            </button>
+          </div>
+
+          <div class="third-clue-panel lucky-signal-clue3 is-hidden" id="clue3Container" aria-live="polite">
+            <span class="third-clue-kicker">THIRD CLUE</span>
+            <div class="third-clue-text" id="thirdClueText">คำใบ้ที่ 3 ถูกปลดล็อกแล้ว</div>
+          </div>
+          <div class="senior-message-panel is-hidden" id="seniorMessagePanel" aria-live="polite">
+            <span class="senior-message-kicker">MESSAGE DROP</span>
+            <label class="senior-message-title"
+              for="seniorMessageInput">&#xe1d;&#xe32;&#xe01;&#xe02;&#xe49;&#xe2d;&#xe04;&#xe27;&#xe32;&#xe21;&#xe16;&#xe36;&#xe07;&#xe1e;&#xe35;&#xe48;&#xe23;&#xe2b;&#xe31;&#xe2a;
+              &#xe2b;&#xe23;&#xe37;&#xe2d;&#xe23;&#xe35;&#xe40;&#xe04;&#xe27;&#xe2a;&#xe02;&#xe19;&#xe21;&#xe40;&#xe40;&#xe25;&#xe30;&#xe02;&#xe2d;&#xe07;&#xe17;&#xe35;&#xe48;&#xe2d;&#xe22;&#xe32;&#xe01;&#xe44;&#xe14;&#xe49;</label>
+            <textarea class="senior-message-input" id="seniorMessageInput" rows="4" maxlength="500"
+              placeholder="&#xe1e;&#xe34;&#xe21;&#xe1e;&#xe4c;&#xe02;&#xe49;&#xe2d;&#xe04;&#xe27;&#xe32;&#xe21;&#xe02;&#xe2d;&#xe07;&#xe04;&#xe38;&#xe13;&#xe17;&#xe35;&#xe48;&#xe19;&#xe35;&#xe48;"></textarea>
+            <div class="senior-message-actions">
+              <button class="btn-clue-action senior-message-button" id="btnSendSeniorMessage" type="button">SEND
+                MESSAGE</button>
+              <span class="senior-message-status" id="seniorMessageStatus" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <!-- Bottom metadata -->
+          <div class="clue-meta">
+            <span class="meta-item">
+              <span class="meta-label">STATUS</span>
+              <span class="meta-val green-text">DECRYPTED</span>
+            </span>
+            <span class="meta-sep">·</span>
+            <span class="meta-item">
+              <span class="meta-label">ACCESS</span>
+              <span class="meta-val">PERSONAL ONLY</span>
+            </span>
+          </div>
+
+          <!-- Glow overlay on card -->
+          <div class="card-glow-overlay"></div>
+
+        </div><!-- /tilt-inner -->
+      </div><!-- /clue-card -->
+
+      <!-- Return button -->
+      <button class="btn-return" id="btnReturn">
+        <span>↩</span> กลับหน้าหลัก
+      </button>
+
+    </div>
+  </section>
+
+  <section id="page-quiz" class="page">
+    <div class="quiz-page-inner">
+      <button class="btn-back" id="btnBackQuiz" aria-label="Back to clue">
+        <span>←</span> CLUE
+      </button>
+
+      <div class="quiz-panel quiz-page-panel" id="quizPanel">
+        <div class="quiz-topline">
+          <span class="quiz-kicker">BONUS ROUND</span>
+          <span class="quiz-progress" id="quizProgress">0/10</span>
+        </div>
+        <div class="quiz-title">ตอบให้ได้ 7 จาก 10 เพื่อปลดล็อกคำใบ้ที่สอง</div>
+        <div class="quiz-score" id="quizScore">คะแนนตอนนี้ 0</div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+        <button class="btn-quiz-next is-hidden" id="btnQuizNext" type="button">ข้อต่อไป</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="screenshot-guard is-hidden" id="screenshotGuard" aria-modal="true" role="dialog">
+    <button class="screenshot-close" id="screenshotClose" type="button" aria-label="Close">×</button>
+    <img src="screenshot-warning.png" alt="ฮั่นแน่ แอบแคปอ่าดิ้ รู้นะ อิ้อิ้" />
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       PAGE 2.5 — QUIZ GATE (ประธานรุ่น)
+  ══════════════════════════════════════════════ -->
+  <section id="page-quizgate" class="page">
+    <!-- Slide 1 -->
+    <div class="quiz-slide" id="qgSlide1">
+      <div class="qs-card">
+        <div class="qs-card-scan"></div>
+        <div class="qs-card-header">
+          <div class="panel-dot red"></div>
+          <div class="panel-dot yellow"></div>
+          <div class="panel-dot green"></div>
+          <span class="panel-title">SECURITY CHECKPOINT</span>
+          <div class="qs-step-dots" style="margin-left:auto">
+            <div class="qs-dot active"></div>
+            <div class="qs-dot"></div>
+            <div class="qs-dot"></div>
+          </div>
+        </div>
+        <div class="qs-card-body">
+          <div class="qs-badge">STEP 01 OF 03</div>
+          <div class="qs-deco-line top"></div>
+          <p class="qs-pre">ก่อนที่</p>
+          <p class="qs-main">น้อง ๆ<br />จะได้<br /><span class="qs-accent">เข้าดู</span></p>
+          <div class="qs-deco-line bottom"></div>
+          <div class="qs-progress-wrap">
+            <div class="qs-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="quiz-slide hidden" id="qgSlide2">
+      <div class="qs-card">
+        <div class="qs-card-scan"></div>
+        <div class="qs-card-header">
+          <div class="panel-dot red"></div>
+          <div class="panel-dot yellow"></div>
+          <div class="panel-dot green"></div>
+          <span class="panel-title">MISSION BRIEFING</span>
+          <div class="qs-step-dots" style="margin-left:auto">
+            <div class="qs-dot"></div>
+            <div class="qs-dot active"></div>
+            <div class="qs-dot"></div>
+          </div>
+        </div>
+        <div class="qs-card-body">
+          <div class="qs-badge">STEP 02 OF 03</div>
+          <div class="qs-deco-line top"></div>
+          <p class="qs-pre">ต้องตอบ</p>
+          <p class="qs-main"><span class="qs-accent">คำถาม</span><br />ก่อน</p>
+          <p class="qs-sub">1 ข้อ</p>
+          <div class="qs-deco-line bottom"></div>
+          <div class="qs-progress-wrap">
+            <div class="qs-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 3: คำถาม -->
+    <div class="quiz-slide hidden" id="qgSlide3">
+      <div class="glass-panel quiz-panel">
+        <div class="panel-header">
+          <div class="panel-dot red"></div>
+          <div class="panel-dot yellow"></div>
+          <div class="panel-dot green"></div>
+          <span class="panel-title">IDENTITY QUIZ · 1/1</span>
+          <div class="qs-step-dots" style="margin-left:auto">
+            <div class="qs-dot"></div>
+            <div class="qs-dot"></div>
+            <div class="qs-dot active"></div>
+          </div>
+        </div>
+        <div class="quiz-q-badge">คำถามที่ 1</div>
+        <p class="quiz-question">
+          ใครคือ<span class="qs-accent">ประธานรุ่น</span><br />
+          แผนเทคโนโลยีในปี 2569?
+        </p>
+        <div class="quiz-choices" id="qgChoices">
+          <button class="quiz-choice qg-choice" data-correct="false">
+            <span class="choice-num">01</span><span class="choice-label">พี่ลีน่า</span>
+          </button>
+          <button class="quiz-choice qg-choice" data-correct="false">
+            <span class="choice-num">02</span><span class="choice-label">พี่เทค</span>
+          </button>
+          <button class="quiz-choice qg-choice" data-correct="true">
+            <span class="choice-num">03</span><span class="choice-label">พี่ไนท์</span>
+          </button>
+          <button class="quiz-choice qg-choice" data-correct="false">
+            <span class="choice-num">04</span><span class="choice-label">พี่กัน</span>
+          </button>
+        </div>
+        <div class="qg-result" id="qgResult" aria-live="polite"></div>
+        <div class="status-bar" style="justify-content:center;margin:1.2rem 1.8rem 0;">
+          <span class="status-dot pulse"></span>
+          <span class="status-text">AWAITING INPUT · ENCRYPTED CHANNEL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    /* ── ONE-TIME MESSAGE SENT NOTICE ── */
+    .msg-already-sent {
+      text-align: center;
+      padding: 1.4rem 1rem 1rem;
+      border: 1px solid rgba(126, 184, 255, 0.25);
+      border-radius: 10px;
+      background: rgba(126, 184, 255, 0.05);
+      margin-bottom: 1rem;
+      animation: fadeUpIn 0.4s ease both;
+    }
+
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .msg-already-sent-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .msg-already-sent-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: #7eb8ff;
+      margin-bottom: 0.5rem;
+    }
+
+    .msg-already-sent-desc {
+      font-size: 0.82rem;
+      color: rgba(210, 185, 255, 0.7);
+      line-height: 1.6;
+      margin-bottom: 0.6rem;
+    }
+
+    .msg-already-sent-tag {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      color: rgba(126, 184, 255, 0.45);
+      border: 1px solid rgba(126, 184, 255, 0.15);
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+    }
+  </style>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

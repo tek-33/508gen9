@@ -1,0 +1,8 @@
+{
+  "name": "cyberpunk-clue-system",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "echo 'Deploy to Netlify — no local server needed'"
+  }
+}
